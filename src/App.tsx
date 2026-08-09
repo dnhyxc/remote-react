@@ -210,7 +210,7 @@ export function App({ api, plugin }: PluginComponentProps) {
 				},
 			}}
 		>
-			<div ref={rootRef} className="h-full">
+			<div ref={rootRef} className="h-full bg-theme-background text-textcolor">
 				<AntdApp className="h-full">
 					{messageContextHolder}
 					{modalContextHolder}
@@ -221,32 +221,27 @@ export function App({ api, plugin }: PluginComponentProps) {
 						aria-label="Main scroll area"
 					>
 						<div
-							className={`plugin-${plugin.id} remote-react-root rounded-md p-3`}
+							className={`plugin-${plugin.id} remote-react-root rounded-md p-3 bg-theme-background text-textcolor`}
 							style={{
 								minHeight: "100%",
 								fontFamily: "ui-sans-serif, system-ui, sans-serif",
-								background: "var(--background)",
-								color: "var(--foreground)",
 							}}
 						>
 							{/* 标题区域 */}
-							<div
-								className="flex items-center justify-between rounded-lg border p-3"
-								style={{
-									borderColor: "var(--border)",
-									background: "var(--card)",
-									color: "var(--card-foreground)",
-								}}
-							>
+							<div className="flex items-center justify-between rounded-lg border border-theme/10 text-textcolor p-3">
 								<div>
 									<Title level={4} style={{ margin: 0 }}>
 										{plugin.name || "Remote React Plugin"}
 									</Title>
-									<Text type="secondary">
-										v{plugin.version} · Style Isolation Test
-									</Text>
+									<span className="text-teal-500">plugin={plugin.id}</span>
+									<span> · v{plugin.version} · </span>
+									<span>
+										locale={api.locale} · theme={api.theme}
+									</span>
 								</div>
-								<Tag color="teal">Running</Tag>
+								<Tag color="teal" className="text-teal-500! bg-teal-500/10!">
+									Running
+								</Tag>
 							</div>
 
 							{/* Button 按钮 */}
