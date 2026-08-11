@@ -844,4 +844,11 @@ export function App({ api, plugin }: PluginComponentProps) {
 	);
 }
 
+App.activate = async (api: HostBridgeProps["api"]) => {
+	console.log("[remote-react] activate", api);
+};
+App.deactivate = (api: HostBridgeProps["api"]) => {
+	console.log("[remote-react] deactivate", api);
+};
+
 export default App;
