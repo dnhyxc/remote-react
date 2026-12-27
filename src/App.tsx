@@ -207,6 +207,7 @@ export function App({ api, plugin }: PluginComponentProps) {
 				token: {
 					colorPrimary: "#14b8a6",
 					borderRadius: 8,
+					colorText: "var(--textcolor)",
 				},
 			}}
 		>
@@ -214,7 +215,6 @@ export function App({ api, plugin }: PluginComponentProps) {
 				<AntdApp className="h-full">
 					{messageContextHolder}
 					{modalContextHolder}
-
 					<SimpleBar
 						className="remote-react-scrollbar"
 						style={{ height: "100%", maxHeight: "calc(100vh - 64px)" }}
@@ -230,7 +230,7 @@ export function App({ api, plugin }: PluginComponentProps) {
 							{/* 标题区域 */}
 							<div className="flex items-center justify-between rounded-lg border border-theme/10 text-textcolor p-3">
 								<div>
-									<Title level={4} style={{ margin: 0 }}>
+									<Title level={4} style={{ margin: 0}}>
 										{plugin.name || "Remote React Plugin"}
 									</Title>
 									<span className="text-teal-500">plugin={plugin.id}</span>
